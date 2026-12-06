@@ -2,91 +2,952 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>ابزارکده دانش‌آموزی | ابزارهای ساده برای درس</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="ابزارکده دانش‌آموزی — محاسبه معدل، درصد آزمون، نمره لازم، زمان‌سنج مطالعه، تبدیل واحد و برنامه‌ریز درس. رایگان و بدون ثبت‌نام.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ابزارکده دانش‌آموزی | ابزارهای خفن برای درس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#667085;--line:#e5eaf2;--primary:#5b5ce2;--primary2:#7778f5;--soft:#eeefff;--good:#16865b;--bad:#c33d52;--shadow:0 12px 35px rgba(25,40,75,.08)}
-[data-theme="dark"]{--bg:#0e1523;--panel:#172235;--text:#edf2ff;--muted:#aab6ca;--line:#2a3951;--primary:#9293ff;--primary2:#7778f5;--soft:#292d50;--good:#58d6a2;--bad:#ff8293;--shadow:0 12px 35px rgba(0,0,0,.22)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8;transition:background .2s,color .2s}
-button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1100px,calc(100% - 32px));margin:auto}
-header{background:linear-gradient(125deg,#171c43,#3535a4 65%,#6969e9);color:#fff;padding:22px 0 44px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}.logo{width:42px;height:42px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;font-size:23px}
-.theme{border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:12px;padding:8px 13px}
-.hero{padding:34px 0 0}.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.5;margin:0 0 8px}.hero p{color:#e0e2ff;margin:0;max-width:650px}
-main{padding:28px 0 55px}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}.intro h2{font-size:1.25rem;margin:0}.intro p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tool{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);min-width:0}.tool h3{margin:0 0 4px;font-size:1.08rem}.desc{color:var(--muted);font-size:.86rem;margin:0 0 15px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:.83rem;color:var(--muted)}input,select{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px;padding:10px 11px;outline:none}input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)}
-.btn{border:0;border-radius:11px;background:var(--primary);color:#fff;padding:10px 15px;font-weight:700;margin-top:12px}.btn:hover{filter:brightness(1.07)}.btn.secondary{background:var(--soft);color:var(--primary)}.result{margin-top:12px;border-radius:12px;background:var(--soft);color:var(--text);padding:10px 12px;min-height:44px;font-weight:700;font-size:.93rem}.muted{color:var(--muted);font-weight:400;font-size:.82rem}.rows{display:grid;gap:8px}.subject{display:grid;grid-template-columns:1fr 90px 90px 34px;gap:7px;align-items:center}.subject input{padding:8px}.remove{border:0;background:transparent;color:var(--bad);font-size:1.2rem}
-.timer{text-align:center}.clock{font-size:2.5rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;margin:8px 0}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.timer-controls .btn{margin:0}
-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.82rem;text-align:center}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.tool{padding:16px}.hero{padding-top:25px}}
-@media(max-width:420px){.fields{grid-template-columns:1fr}.subject{grid-template-columns:1fr 70px 70px 28px;gap:5px}.subject input{font-size:.85rem;padding:8px 6px}}
+:root {
+  --bg: #f0f4f8;
+  --bg2: #e8eef6;
+  --panel: #ffffff;
+  --panel2: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --primary: #6366f1;
+  --primary2: #818cf8;
+  --primary-dark: #4f46e5;
+  --soft: #eef2ff;
+  --good: #10b981;
+  --good-bg: #d1fae5;
+  --bad: #ef4444;
+  --bad-bg: #fee2e2;
+  --warn: #f59e0b;
+  --warn-bg: #fef3c7;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / .05), 0 10px 30px -5px rgb(0 0 0 / .08);
+  --shadow-lg: 0 20px 40px -10px rgb(99 102 241 / .15);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --glass: rgba(255,255,255,.7);
+  --header-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 70%, #6366f1 100%);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg2: #0f172a;
+  --panel: #1e293b;
+  --panel2: #162032;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #334155;
+  --primary: #818cf8;
+  --primary2: #a5b4fc;
+  --primary-dark: #6366f1;
+  --soft: #1e1b4b;
+  --good: #34d399;
+  --good-bg: #064e3b;
+  --bad: #f87171;
+  --bad-bg: #7f1d1d;
+  --warn: #fbbf24;
+  --warn-bg: #78350f;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / .3), 0 10px 30px -5px rgb(0 0 0 / .4);
+  --shadow-lg: 0 20px 40px -10px rgb(99 102 241 / .25);
+  --glass: rgba(30,41,59,.75);
+  --header-grad: linear-gradient(135deg, #020617 0%, #0f172a 30%, #1e1b4b 70%, #312e81 100%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+  line-height: 1.75;
+  transition: background .3s, color .3s;
+  min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: none; }
+input, select {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.container { width: min(1120px, calc(100% - 28px)); margin: auto; }
+
+/* Header */
+header {
+  background: var(--header-grad);
+  color: #fff;
+  padding: 18px 0 50px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255,255,255,.12), transparent),
+              radial-gradient(ellipse 50% 40% at 10% 80%, rgba(129,140,248,.2), transparent);
+  pointer-events: none;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -.02em;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.theme-btn {
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border-radius: 14px;
+  padding: 9px 15px;
+  font-weight: 600;
+  font-size: .9rem;
+  backdrop-filter: blur(6px);
+  transition: background .2s, transform .15s;
+}
+.theme-btn:hover { background: rgba(255,255,255,.22); transform: translateY(-1px); }
+.hero {
+  padding: 36px 0 0;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+  line-height: 1.4;
+  margin: 0 0 12px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  text-shadow: 0 2px 20px rgba(0,0,0,.2);
+}
+.hero p {
+  color: #c7d2fe;
+  margin: 0 auto;
+  max-width: 580px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.badge {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: .82rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* Main */
+main { padding: 32px 0 60px; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font-size: 1.35rem;
+  margin: 0;
+  font-weight: 800;
+}
+.section-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+/* Quote */
+.quote-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.quote-card::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  border-radius: 0 4px 4px 0;
+}
+.quote-icon { font-size: 1.8rem; flex-shrink: 0; }
+.quote-text { flex: 1; font-weight: 600; font-size: .98rem; line-height: 1.7; }
+.quote-author { color: var(--muted); font-size: .82rem; font-weight: 500; margin-top: 4px; }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.tool {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+.tool:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.tool-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.tool-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  background: var(--soft);
+}
+.tool h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.desc {
+  color: var(--muted);
+  font-size: .86rem;
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.field label {
+  font-size: .82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn {
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  padding: 11px 18px;
+  font-weight: 700;
+  margin-top: 14px;
+  transition: filter .15s, transform .15s, background .15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.secondary {
+  background: var(--soft);
+  color: var(--primary-dark);
+}
+[data-theme="dark"] .btn.secondary { color: var(--primary2); }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn-row .btn { margin-top: 0; flex: 1; min-width: 110px; }
+.result {
+  margin-top: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  color: var(--text);
+  padding: 12px 14px;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: .93rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .3s, color .3s;
+}
+.result.success { background: var(--good-bg); color: var(--good); }
+.result.error { background: var(--bad-bg); color: var(--bad); }
+.result.warn { background: var(--warn-bg); color: var(--warn); }
+.muted { color: var(--muted); font-weight: 500; font-size: .84rem; }
+
+/* Subjects */
+.rows { display: grid; gap: 9px; }
+.subject {
+  display: grid;
+  grid-template-columns: 1fr 85px 75px 36px;
+  gap: 7px;
+  align-items: center;
+}
+.subject input { padding: 9px 10px; }
+.remove {
+  background: transparent;
+  color: var(--bad);
+  font-size: 1.3rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+}
+.remove:hover { background: var(--bad-bg); }
+
+/* Timer */
+.timer { text-align: center; }
+.clock {
+  font-size: 3rem;
+  font-weight: 800;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  margin: 12px 0 6px;
+  letter-spacing: .02em;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.timer-progress {
+  height: 6px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 0 auto 14px;
+  max-width: 220px;
+}
+.timer-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+  border-radius: 99px;
+  transition: width .4s linear;
+  width: 100%;
+}
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.timer-controls .btn { margin: 0; min-width: 90px; }
+
+/* Todo */
+.todo-list { display: grid; gap: 8px; max-height: 220px; overflow-y: auto; margin-bottom: 10px; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: background .2s;
+}
+.todo-item.done { opacity: .6; }
+.todo-item.done .todo-text { text-decoration: line-through; color: var(--muted); }
+.todo-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+  padding: 0;
+  color: transparent;
+}
+.todo-item.done .todo-check {
+  background: var(--primary);
+  color: #fff;
+}
+.todo-text { flex: 1; font-size: .92rem; font-weight: 500; word-break: break-word; }
+.todo-del {
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.1rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.todo-del:hover { color: var(--bad); background: var(--bad-bg); }
+.todo-input-row {
+  display: flex;
+  gap: 8px;
+}
+.todo-input-row input { flex: 1; }
+.todo-input-row .btn { margin: 0; flex-shrink: 0; padding: 11px 16px; }
+
+/* Progress bar for results */
+.progress-wrap {
+  margin-top: 10px;
+  width: 100%;
+}
+.progress-bar-bg {
+  height: 10px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+  background: var(--panel2);
+}
+footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+footer a:hover { text-decoration: underline; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tool { animation: fadeUp .5s ease backwards; }
+.tool:nth-child(1) { animation-delay: .05s; }
+.tool:nth-child(2) { animation-delay: .1s; }
+.tool:nth-child(3) { animation-delay: .15s; }
+.tool:nth-child(4) { animation-delay: .2s; }
+.tool:nth-child(5) { animation-delay: .25s; }
+.tool:nth-child(6) { animation-delay: .3s; }
+.tool:nth-child(7) { animation-delay: .35s; }
+.tool:nth-child(8) { animation-delay: .4s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.clock.running { animation: pulse 1.5s ease-in-out infinite; }
+
+/* Responsive */
+@media (max-width: 780px) {
+  .grid { grid-template-columns: 1fr; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .tool { padding: 18px; }
+  .hero { padding-top: 28px; }
+  .clock { font-size: 2.5rem; }
+}
+@media (max-width: 440px) {
+  .fields { grid-template-columns: 1fr; }
+  .subject { grid-template-columns: 1fr 68px 60px 30px; gap: 5px; }
+  .subject input { font-size: .85rem; padding: 8px 6px; }
+  .btn-row .btn { min-width: 0; }
+}
 </style>
 </head>
 <body>
-<header><div class="container">
-<div class="top"><div class="brand"><div class="logo">📚</div><span>ابزارکده دانش‌آموزی</span></div><button class="theme" id="themeBtn" type="button">🌙 حالت شب</button></div>
-<div class="hero"><h1>درس خواندن، ساده‌تر از همیشه</h1><p>چند ابزار کاربردی برای محاسبه نمره‌ها، برنامه‌ریزی مطالعه و تبدیل واحدها؛ رایگان و بدون نیاز به ثبت‌نام.</p></div>
-</div></header>
+<header>
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">📚</div>
+        <span>ابزارکده دانش‌آموزی</span>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر تم">🌙 حالت شب</button>
+    </div>
+    <div class="hero">
+      <h1>درس خوندن، ساده‌تر و خفن‌تر از همیشه</h1>
+      <p>ابزارهای کاربردی برای محاسبه نمره، برنامه‌ریزی مطالعه و مدیریت زمان — رایگان، سریع و بدون ثبت‌نام</p>
+      <div class="hero-badges">
+        <span class="badge">⚡ سریع</span>
+        <span class="badge">📱 موبایل‌فرندلی</span>
+        <span class="badge">🌙 حالت شب</span>
+        <span class="badge">💾 ذخیره محلی</span>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main class="container">
-<div class="intro"><div><h2>ابزارهای کاربردی</h2><p>ابزار موردنظرت را انتخاب کن و نتیجه را همان‌جا ببین.</p></div></div>
-<div class="grid">
-<section class="tool">
-<h3>🧮 محاسبه معدل</h3><p class="desc">نام درس، نمره و ضریب آن را وارد کن. معدل وزنی محاسبه می‌شود.</p>
-<div id="subjects" class="rows">
-<div class="subject"><input aria-label="نام درس" placeholder="نام درس" value="ریاضی"><input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره"><input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب"><button class="remove" type="button" aria-label="حذف درس">×</button></div>
-<div class="subject"><input aria-label="نام درس" placeholder="نام درس" value="علوم"><input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره"><input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب"><button class="remove" type="button" aria-label="حذف درس">×</button></div>
-</div><button class="btn secondary" id="addSubject" type="button">＋ افزودن درس</button><button class="btn" id="calcGpa" type="button">محاسبه معدل</button><div class="result" id="gpaResult" aria-live="polite">نمره‌ها را وارد کن.</div>
-</section>
-<section class="tool">
-<h3>📊 محاسبه درصد آزمون</h3><p class="desc">تعداد پاسخ درست، غلط و نزده را وارد کن. نمره با نمره منفی یک‌سوم محاسبه می‌شود.</p>
-<div class="fields"><div class="field"><label for="correct">پاسخ درست</label><input id="correct" type="number" min="0" value="0"></div><div class="field"><label for="wrong">پاسخ غلط</label><input id="wrong" type="number" min="0" value="0"></div><div class="field"><label for="blank">نزده</label><input id="blank" type="number" min="0" value="0"></div><div class="field"><label for="total">تعداد کل سؤال</label><input id="total" type="number" min="1" value="20"></div></div>
-<button class="btn" id="calcPercent" type="button">محاسبه درصد</button><div class="result" id="percentResult" aria-live="polite">اطلاعات آزمون را وارد کن.</div>
-</section>
-<section class="tool">
-<h3>🎯 نمره لازم در امتحان</h3><p class="desc">برای رسیدن به نمره نهایی دلخواه، نمره موردنیاز امتحان پایانی را حساب کن.</p>
-<div class="fields"><div class="field"><label for="currentGrade">نمره فعلی</label><input id="currentGrade" type="number" min="0" max="20" step=".1" value="15"></div><div class="field"><label for="currentWeight">درصد تأثیر نمره فعلی</label><input id="currentWeight" type="number" min="0" max="100" value="40"></div><div class="field"><label for="targetGrade">نمره نهایی هدف</label><input id="targetGrade" type="number" min="0" max="20" step=".1" value="17"></div></div>
-<button class="btn" id="calcRequired" type="button">محاسبه نمره لازم</button><div class="result" id="requiredResult" aria-live="polite">مقادیر را بررسی کن.</div>
-</section>
-<section class="tool timer">
-<h3>⏱️ زمان‌سنج مطالعه</h3><p class="desc">یک بازه مطالعه تنظیم کن و زمان را مدیریت کن.</p>
-<div class="fields"><div class="field"><label for="minutes">مدت (دقیقه)</label><input id="minutes" type="number" min="1" max="300" value="25"></div></div>
-<div class="clock" id="clock" aria-live="off">25:00</div><div class="timer-controls"><button class="btn" id="startTimer" type="button">شروع</button><button class="btn secondary" id="pauseTimer" type="button">توقف</button><button class="btn secondary" id="resetTimer" type="button">شروع دوباره</button></div><div class="result" id="timerStatus" aria-live="polite">آماده‌ای؟ شروع کن.</div>
-</section>
-<section class="tool">
-<h3>📏 تبدیل واحد طول و وزن</h3><p class="desc">مقدار را وارد کن و واحد مبدأ و مقصد را انتخاب کن.</p>
-<div class="fields"><div class="field"><label for="unitValue">مقدار</label><input id="unitValue" type="number" value="1" step="any"></div><div class="field"><label for="unitType">نوع تبدیل</label><select id="unitType"><option value="length">طول</option><option value="weight">وزن</option></select></div><div class="field"><label for="fromUnit">از</label><select id="fromUnit"></select></div><div class="field"><label for="toUnit">به</label><select id="toUnit"></select></div></div>
-<button class="btn" id="convert" type="button">تبدیل کن</button><div class="result" id="convertResult" aria-live="polite">مقدار را وارد کن.</div>
-</section>
-<section class="tool">
-<h3>💡 راهنمای استفاده</h3><p class="desc">چند نکته برای نتیجه درست‌تر:</p>
-<ul style="padding-right:20px;margin:0;color:var(--muted);font-size:.9rem"><li>در محاسبه معدل، ضریب هر درس را مطابق کارنامه وارد کن.</li><li>درصد آزمون با فرض نمره منفی یک‌سوم است.</li><li>در محاسبه نمره لازم، درصدها باید مجموعاً ۱۰۰ باشند.</li><li>این ابزارها محاسبات آموزشی‌اند؛ قوانین مدرسه یا آزمون ممکن است متفاوت باشد.</li></ul>
-</section>
-</div></main>
-<footer><div class="container">ابزارکده دانش‌آموزی · رایگان برای یادگیری بهتر</div></footer>
+  <div class="quote-card" id="quoteCard">
+    <div class="quote-icon">💬</div>
+    <div>
+      <div class="quote-text" id="quoteText">موفقیت مجموعه‌ای از تلاش‌های کوچک است که هر روز تکرار می‌شوند.</div>
+      <div class="quote-author" id="quoteAuthor">— رابرت کولیر</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>ابزارهای کاربردی</h2>
+      <p>هر ابزاری که نیاز داری رو انتخاب کن و نتیجه رو همون‌جا ببین.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- GPA -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">🧮</div>
+        <div>
+          <h3>محاسبه معدل</h3>
+        </div>
+      </div>
+      <p class="desc">نام درس، نمره و ضریب رو وارد کن. معدل وزنی حساب می‌شه.</p>
+      <div id="subjects" class="rows">
+        <div class="subject">
+          <input aria-label="نام درس" placeholder="نام درس" value="ریاضی">
+          <input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره">
+          <input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب">
+          <button class="remove" type="button" aria-label="حذف درس">×</button>
+        </div>
+        <div class="subject">
+          <input aria-label="نام درس" placeholder="نام درس" value="علوم">
+          <input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره">
+          <input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب">
+          <button class="remove" type="button" aria-label="حذف درس">×</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn secondary" id="addSubject" type="button">＋ افزودن درس</button>
+        <button class="btn" id="calcGpa" type="button">محاسبه معدل</button>
+      </div>
+      <div class="result" id="gpaResult" aria-live="polite"><span class="muted">نمره‌ها رو وارد کن.</span></div>
+    </section>
+
+    <!-- Percent -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">📊</div>
+        <div><h3>محاسبه درصد آزمون</h3></div>
+      </div>
+      <p class="desc">تعداد درست، غلط و نزده رو وارد کن. با نمره منفی یک‌سوم حساب می‌شه.</p>
+      <div class="fields">
+        <div class="field"><label for="correct">پاسخ درست</label><input id="correct" type="number" min="0" value="0"></div>
+        <div class="field"><label for="wrong">پاسخ غلط</label><input id="wrong" type="number" min="0" value="0"></div>
+        <div class="field"><label for="blank">نزده</label><input id="blank" type="number" min="0" value="0"></div>
+        <div class="field"><label for="total">تعداد کل سؤال</label><input id="total" type="number" min="1" value="20"></div>
+      </div>
+      <button class="btn" id="calcPercent" type="button">محاسبه درصد</button>
+      <div class="result" id="percentResult" aria-live="polite"><span class="muted">اطلاعات آزمون رو وارد کن.</span></div>
+      <div class="progress-wrap" id="percentBar" style="display:none">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="percentFill" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- Required grade -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">🎯</div>
+        <div><h3>نمره لازم در امتحان</h3></div>
+      </div>
+      <p class="desc">برای رسیدن به نمره نهایی دلخواه، نمره موردنیاز امتحان پایانی رو حساب کن.</p>
+      <div class="fields">
+        <div class="field"><label for="currentGrade">نمره فعلی</label><input id="currentGrade" type="number" min="0" max="20" step=".1" value="15"></div>
+        <div class="field"><label for="currentWeight">درصد تأثیر نمره فعلی</label><input id="currentWeight" type="number" min="1" max="99" value="40"></div>
+        <div class="field"><label for="targetGrade">نمره نهایی هدف</label><input id="targetGrade" type="number" min="0" max="20" step=".1" value="17"></div>
+      </div>
+      <button class="btn" id="calcRequired" type="button">محاسبه نمره لازم</button>
+      <div class="result" id="requiredResult" aria-live="polite"><span class="muted">مقادیر رو بررسی کن.</span></div>
+    </section>
+
+    <!-- Timer / Pomodoro -->
+    <section class="tool timer">
+      <div class="tool-header" style="justify-content:center">
+        <div class="tool-icon">⏱️</div>
+        <div><h3>زمان‌سنج مطالعه (پومودورو)</h3></div>
+      </div>
+      <p class="desc">بازه مطالعه رو تنظیم کن و با تمرکز درس بخون. بعد از تموم شدن، استراحت کن!</p>
+      <div class="fields" style="max-width:200px;margin:0 auto">
+        <div class="field"><label for="minutes">مدت مطالعه (دقیقه)</label><input id="minutes" type="number" min="1" max="120" value="25"></div>
+      </div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="timer-progress"><div class="timer-progress-bar" id="timerBar" style="width:100%"></div></div>
+      <div class="timer-controls">
+        <button class="btn" id="startTimer" type="button">▶ شروع</button>
+        <button class="btn secondary" id="pauseTimer" type="button">⏸ توقف</button>
+        <button class="btn secondary" id="resetTimer" type="button">↺ شروع دوباره</button>
+      </div>
+      <div class="result" id="timerStatus" aria-live="polite" style="margin-top:14px"><span class="muted">آماده‌ای؟ شروع کن.</span></div>
+    </section>
+
+    <!-- Unit converter -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">📏</div>
+        <div><h3>تبدیل واحد</h3></div>
+      </div>
+      <p class="desc">طول، وزن یا حجم رو سریع تبدیل کن.</p>
+      <div class="fields">
+        <div class="field"><label for="unitValue">مقدار</label><input id="unitValue" type="number" value="1" step="any"></div>
+        <div class="field">
+          <label for="unitType">نوع تبدیل</label>
+          <select id="unitType">
+            <option value="length">طول</option>
+            <option value="weight">وزن</option>
+            <option value="volume">حجم</option>
+          </select>
+        </div>
+        <div class="field"><label for="fromUnit">از</label><select id="fromUnit"></select></div>
+        <div class="field"><label for="toUnit">به</label><select id="toUnit"></select></div>
+      </div>
+      <button class="btn" id="convert" type="button">تبدیل کن</button>
+      <div class="result" id="convertResult" aria-live="polite"><span class="muted">مقدار رو وارد کن.</span></div>
+    </section>
+
+    <!-- Study Todo -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">✅</div>
+        <div><h3>لیست مطالعه امروز</h3></div>
+      </div>
+      <p class="desc">کارهای مطالعاتی‌ات رو بنویس و تیک بزن. در مرورگر ذخیره می‌شه.</p>
+      <div class="todo-list" id="todoList"></div>
+      <div class="todo-input-row">
+        <input id="todoInput" type="text" placeholder="مثلاً: فصل ۳ ریاضی..." maxlength="80">
+        <button class="btn" id="addTodo" type="button">＋</button>
+      </div>
+      <div class="result" id="todoStatus" style="margin-top:12px"><span class="muted">هنوز چیزی اضافه نکردی.</span></div>
+    </section>
+
+    <!-- Grade letter -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">🏅</div>
+        <div><h3>تبدیل نمره به رتبه</h3></div>
+      </div>
+      <p class="desc">نمره‌ات رو وارد کن تا ببینی در چه سطحی هستی (از ۲۰).</p>
+      <div class="fields">
+        <div class="field"><label for="gradeInput">نمره از ۲۰</label><input id="gradeInput" type="number" min="0" max="20" step=".01" value="16.5"></div>
+      </div>
+      <button class="btn" id="calcRank" type="button">مشاهده رتبه</button>
+      <div class="result" id="rankResult" aria-live="polite"><span class="muted">نمره رو وارد کن.</span></div>
+    </section>
+
+    <!-- Guide -->
+    <section class="tool">
+      <div class="tool-header">
+        <div class="tool-icon">💡</div>
+        <div><h3>راهنمای استفاده</h3></div>
+      </div>
+      <p class="desc">چند نکته برای نتیجه درست‌تر:</p>
+      <ul style="padding-right:18px;margin:0;color:var(--muted);font-size:.9rem;line-height:1.9">
+        <li>در محاسبه معدل، ضریب هر درس رو مطابق کارنامه وارد کن.</li>
+        <li>درصد آزمون با فرض نمره منفی <strong>یک‌سوم</strong> حساب می‌شه.</li>
+        <li>در محاسبه نمره لازم، درصد تأثیر باید بین ۱ تا ۹۹ باشه.</li>
+        <li>لیست مطالعه و تم سایت در مرورگر ذخیره می‌شن.</li>
+        <li>این ابزارها محاسبات آموزشی‌ان؛ قوانین مدرسه ممکنه متفاوت باشه.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>ابزارکده دانش‌آموزی</strong> · ساخته شده با ❤️ برای دانش‌آموزان ایران<br>
+    <span style="opacity:.7;font-size:.8rem">رایگان · بدون ثبت‌نام · داده فقط روی دستگاه خودت ذخیره می‌شه</span>
+  </div>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const num=id=>Number($(id).value);
-const show=(id,msg)=>$(id).textContent=msg;
-const themeKey='abzarkade-theme';
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(themeKey,t);$('themeBtn').textContent=t==='dark'?'☀️ حالت روز':'🌙 حالت شب'}
-setTheme(localStorage.getItem(themeKey)||'light');
-$('themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-function addSubject(){const d=document.createElement('div');d.className='subject';d.innerHTML='<input aria-label="نام درس" placeholder="نام درس"><input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره"><input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب"><button class="remove" type="button" aria-label="حذف درس">×</button>';$('subjects').append(d)}
-$('addSubject').addEventListener('click',addSubject);
-$('subjects').addEventListener('click',e=>{if(e.target.classList.contains('remove')){if($('subjects').children.length>1)e.target.parentElement.remove()}});
-$('calcGpa').addEventListener('click',()=>{let sum=0,w=0;for(const r of $('subjects').children){const inputs=r.querySelectorAll('input'),g=Number(inputs[1].value),c=Number(inputs[2].value);if(inputs[1].value===''||!Number.isFinite(g)||g<0||g>20||!Number.isFinite(c)||c<=0){show('gpaResult','برای همه درس‌ها نمره معتبر و ضریب مثبت وارد کن.');return}sum+=g*c;w+=c}show('gpaResult','معدل وزنی: '+(sum/w).toFixed(2)+' از ۲۰')});
-$('calcPercent').addEventListener('click',()=>{const c=num('correct'),w=num('wrong'),b=num('blank'),t=num('total');if([c,w,b,t].some(x=>!Number.isInteger(x)||x<0)||t<=0||c+w+b!==t){show('percentResult','تعدادها باید عدد صحیح و مجموع پاسخ‌ها برابر تعداد کل سؤال باشد.');return}show('percentResult','درصد آزمون: '+(((c-w/3)/t)*100).toFixed(2)+'٪')});
-$('calcRequired').addEventListener('click',()=>{const g=num('currentGrade'),p=num('currentWeight'),target=num('targetGrade');if(![g,p,target].every(Number.isFinite)||g<0||g>20||target<0||target>20||p<=0||p>=100){show('requiredResult','نمره‌ها باید بین ۰ تا ۲۰ و درصد تأثیر نمره فعلی بین ۱ تا ۹۹ باشد.');return}const needed=(target-g*p/100)/(1-p/100)*1;const answer=needed.toFixed(2);show('requiredResult',needed>20?'برای رسیدن به این هدف، نمره لازم بیشتر از ۲۰ است.':needed<0?'با نمره فعلی، به هدف رسیده‌ای.':'نمره لازم در امتحان پایانی: '+answer+' از ۲۰')});
-let remaining=1500,interval=null;
-function paintClock(){const m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-function resetClock(){clearInterval(interval);interval=null;const m=Math.floor(num('minutes'));remaining=(Number.isFinite(m)&&m>=1&&m<=300?m:25)*60;paintClock();show('timerStatus','زمان‌سنج آماده است.')}
-$('minutes').addEventListener('change',resetClock);$('startTimer').addEventListener('click',()=>{if(interval||remaining<=0)return;interval=setInterval(()=>{remaining--;paintClock();if(remaining<=0){clearInterval(interval);interval=null;show('timerStatus','زمان مطالعه تمام شد! کمی استراحت کن.')}},1000);show('timerStatus','زمان‌سنج در حال اجراست.')});
-$('pauseTimer').addEventListener('click',()=>{clearInterval(interval);interval=null;show('timerStatus','زمان‌سنج متوقف شد.')});$('resetTimer').addEventListener('click',resetClock);paintClock();
-const units={length:{'میلی‌متر':.001,'سانتی‌متر':.01,'متر':1,'کیلومتر':1000},weight:{'میلی‌گرم':.000001,'گرم':.001,'کیلوگرم':1,'تن':1000}};
-function fillUnits(){const type=$('unitType').value,opts=Object.keys(units[type]);for(const id of ['fromUnit','toUnit']){const old=$(id).value;$(id).innerHTML='';opts.forEach((u,i)=>{const o=document.createElement('option');o.value=u;o.textContent=u;$(id).append(o)});if(opts.includes(old))$(id).value=old}if($('fromUnit').value===$('toUnit').value&&opts.length>1)$('toUnit').selectedIndex=1}
-$('unitType').addEventListener('change',fillUnits);fillUnits();
-$('convert').addEventListener('click',()=>{const v=num('unitValue'),type=$('unitType').value,from=$('fromUnit').value,to=$('toUnit').value;if(!Number.isFinite(v)){show('convertResult','یک عدد معتبر وارد کن.');return}const result=v*units[type][from]/units[type][to];show('convertResult',v+' '+from+' = '+Number(result.toPrecision(10))+' '+to)});
+const $ = id => document.getElementById(id);
+const num = id => Number($(id).value);
+const themeKey = 'abzarkade-theme';
+const todoKey = 'abzarkade-todos';
+
+// Theme
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem(themeKey, t);
+  $('themeBtn').textContent = t === 'dark' ? '☀️ حالت روز' : '🌙 حالت شب';
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b1120' : '#1e1b4b';
+}
+setTheme(localStorage.getItem(themeKey) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+// Quotes
+const quotes = [
+  { t: 'موفقیت مجموعه‌ای از تلاش‌های کوچک است که هر روز تکرار می‌شوند.', a: 'رابرت کولیر' },
+  { t: 'تنها راه انجام کارهای بزرگ، عشق ورزیدن به آن‌هاست.', a: 'استیو جابز' },
+  { t: 'هر روز یک قدم کوچک، در نهایت تو را به قله می‌رساند.', a: 'ناشناس' },
+  { t: 'دانش‌آموز موفق کسی است که از شکست نمی‌ترسد و دوباره تلاش می‌کند.', a: 'ناشناس' },
+  { t: 'تمرکز مثل ماهیچه است؛ هرچه بیشتر تمرین کنی قوی‌تر می‌شود.', a: 'ناشناس' },
+  { t: 'امروز کاری را انجام بده که فردا به خاطرش از خودت ممنون باشی.', a: 'ناشناس' },
+  { t: 'موفقیت تصادفی نیست؛ نتیجه برنامه‌ریزی، سخت‌کوشی و یادگیری از شکست‌هاست.', a: 'ناشناس' },
+  { t: 'اگر بتوانی رویا ببینی، می‌توانی آن را محقق کنی.', a: 'والت دیزنی' },
+];
+const q = quotes[Math.floor(Math.random() * quotes.length)];
+$('quoteText').textContent = q.t;
+$('quoteAuthor').textContent = '— ' + q.a;
+
+// Result helper
+function show(id, msg, type = '') {
+  const el = $(id);
+  el.className = 'result' + (type ? ' ' + type : '');
+  el.innerHTML = msg;
+}
+
+// GPA
+function addSubject() {
+  const d = document.createElement('div');
+  d.className = 'subject';
+  d.innerHTML = `<input aria-label="نام درس" placeholder="نام درس"><input aria-label="نمره" type="number" min="0" max="20" step=".01" placeholder="نمره"><input aria-label="ضریب" type="number" min=".01" step=".1" value="1" placeholder="ضریب"><button class="remove" type="button" aria-label="حذف درس">×</button>`;
+  $('subjects').append(d);
+}
+$('addSubject').addEventListener('click', addSubject);
+$('subjects').addEventListener('click', e => {
+  if (e.target.classList.contains('remove') && $('subjects').children.length > 1) e.target.parentElement.remove();
+});
+$('calcGpa').addEventListener('click', () => {
+  let sum = 0, w = 0;
+  for (const r of $('subjects').children) {
+    const inputs = r.querySelectorAll('input');
+    const g = Number(inputs[1].value), c = Number(inputs[2].value);
+    if (inputs[1].value === '' || !Number.isFinite(g) || g < 0 || g > 20 || !Number.isFinite(c) || c <= 0) {
+      show('gpaResult', 'برای همه درس‌ها نمره معتبر (۰–۲۰) و ضریب مثبت وارد کن.', 'error');
+      return;
+    }
+    sum += g * c; w += c;
+  }
+  const avg = sum / w;
+  let type = avg >= 17 ? 'success' : avg >= 14 ? '' : avg >= 10 ? 'warn' : 'error';
+  show('gpaResult', `معدل وزنی: <strong style="font-size:1.15em">${avg.toFixed(2)}</strong> از ۲۰`, type);
+});
+
+// Percent
+$('calcPercent').addEventListener('click', () => {
+  const c = num('correct'), w = num('wrong'), b = num('blank'), t = num('total');
+  if ([c, w, b, t].some(x => !Number.isInteger(x) || x < 0) || t <= 0 || c + w + b !== t) {
+    show('percentResult', 'تعدادها باید عدد صحیح و مجموع پاسخ‌ها برابر تعداد کل سؤال باشد.', 'error');
+    $('percentBar').style.display = 'none';
+    return;
+  }
+  const pct = ((c - w / 3) / t) * 100;
+  let type = pct >= 70 ? 'success' : pct >= 50 ? '' : pct >= 30 ? 'warn' : 'error';
+  show('percentResult', `درصد آزمون: <strong style="font-size:1.15em">${pct.toFixed(2)}٪</strong>`, type);
+  $('percentBar').style.display = 'block';
+  $('percentFill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+});
+
+// Required
+$('calcRequired').addEventListener('click', () => {
+  const g = num('currentGrade'), p = num('currentWeight'), target = num('targetGrade');
+  if (![g, p, target].every(Number.isFinite) || g < 0 || g > 20 || target < 0 || target > 20 || p <= 0 || p >= 100) {
+    show('requiredResult', 'نمره‌ها باید بین ۰ تا ۲۰ و درصد تأثیر بین ۱ تا ۹۹ باشد.', 'error');
+    return;
+  }
+  const needed = (target - g * p / 100) / (1 - p / 100);
+  if (needed > 20) show('requiredResult', 'برای رسیدن به این هدف، نمره لازم بیشتر از ۲۰ است 😅', 'error');
+  else if (needed < 0) show('requiredResult', 'با نمره فعلی به هدف رسیده‌ای! 🎉', 'success');
+  else show('requiredResult', `نمره لازم در امتحان پایانی: <strong style="font-size:1.15em">${needed.toFixed(2)}</strong> از ۲۰`, needed >= 18 ? 'warn' : 'success');
+});
+
+// Timer
+let remaining = 1500, totalSec = 1500, interval = null;
+function paintClock() {
+  const m = Math.floor(remaining / 60), s = remaining % 60;
+  $('clock').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  const pct = totalSec > 0 ? (remaining / totalSec) * 100 : 0;
+  $('timerBar').style.width = pct + '%';
+}
+function resetClock() {
+  clearInterval(interval); interval = null;
+  const m = Math.floor(num('minutes'));
+  remaining = (Number.isFinite(m) && m >= 1 && m <= 120 ? m : 25) * 60;
+  totalSec = remaining;
+  $('clock').classList.remove('running');
+  paintClock();
+  show('timerStatus', '<span class="muted">زمان‌سنج آماده است.</span>');
+}
+$('minutes').addEventListener('change', resetClock);
+$('startTimer').addEventListener('click', () => {
+  if (interval || remaining <= 0) return;
+  interval = setInterval(() => {
+    remaining--;
+    paintClock();
+    if (remaining <= 0) {
+      clearInterval(interval); interval = null;
+      $('clock').classList.remove('running');
+      show('timerStatus', '⏰ زمان مطالعه تمام شد! کمی استراحت کن ☕', 'success');
+      try { new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2Onp6WmY+KiIiJjI6OkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==').play(); } catch(e) {}
+    }
+  }, 1000);
+  $('clock').classList.add('running');
+  show('timerStatus', 'در حال مطالعه... تمرکز کن! 🔥');
+});
+$('pauseTimer').addEventListener('click', () => {
+  clearInterval(interval); interval = null;
+  $('clock').classList.remove('running');
+  show('timerStatus', 'زمان‌سنج متوقف شد.');
+});
+$('resetTimer').addEventListener('click', resetClock);
+paintClock();
+
+// Units
+const units = {
+  length: { 'میلی‌متر': .001, 'سانتی‌متر': .01, 'متر': 1, 'کیلومتر': 1000, 'اینچ': .0254, 'فوت': .3048 },
+  weight: { 'میلی‌گرم': .000001, 'گرم': .001, 'کیلوگرم': 1, 'تن': 1000, 'پوند': .453592 },
+  volume: { 'میلی‌لیتر': .001, 'لیتر': 1, 'متر مکعب': 1000, 'گالن': 3.78541 }
+};
+function fillUnits() {
+  const type = $('unitType').value;
+  const opts = Object.keys(units[type]);
+  for (const id of ['fromUnit', 'toUnit']) {
+    const old = $(id).value;
+    $(id).innerHTML = '';
+    opts.forEach(u => {
+      const o = document.createElement('option');
+      o.value = u; o.textContent = u;
+      $(id).append(o);
+    });
+    if (opts.includes(old)) $(id).value = old;
+  }
+  if ($('fromUnit').value === $('toUnit').value && opts.length > 1) $('toUnit').selectedIndex = 1;
+}
+$('unitType').addEventListener('change', fillUnits);
+fillUnits();
+$('convert').addEventListener('click', () => {
+  const v = num('unitValue'), type = $('unitType').value, from = $('fromUnit').value, to = $('toUnit').value;
+  if (!Number.isFinite(v)) { show('convertResult', 'یک عدد معتبر وارد کن.', 'error'); return; }
+  const result = v * units[type][from] / units[type][to];
+  show('convertResult', `<strong>${v}</strong> ${from} = <strong style="font-size:1.1em">${Number(result.toPrecision(8))}</strong> ${to}`, 'success');
+});
+
+// Todo
+function loadTodos() {
+  try { return JSON.parse(localStorage.getItem(todoKey) || '[]'); } catch { return []; }
+}
+function saveTodos(list) { localStorage.setItem(todoKey, JSON.stringify(list)); }
+function renderTodos() {
+  const list = loadTodos();
+  const el = $('todoList');
+  el.innerHTML = '';
+  if (!list.length) {
+    show('todoStatus', '<span class="muted">هنوز چیزی اضافه نکردی.</span>');
+    return;
+  }
+  const done = list.filter(t => t.done).length;
+  show('todoStatus', `${done} از ${list.length} انجام شده`, done === list.length ? 'success' : '');
+  list.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'todo-item' + (item.done ? ' done' : '');
+    d.innerHTML = `<button class="todo-check" data-i="${i}" aria-label="تیک">${item.done ? '✓' : ''}</button><span class="todo-text">${escapeHtml(item.text)}</span><button class="todo-del" data-i="${i}" aria-label="حذف">×</button>`;
+    el.append(d);
+  });
+}
+function escapeHtml(s) {
+  return s.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+}
+$('addTodo').addEventListener('click', () => {
+  const text = $('todoInput').value.trim();
+  if (!text) return;
+  const list = loadTodos();
+  list.push({ text, done: false });
+  saveTodos(list);
+  $('todoInput').value = '';
+  renderTodos();
+});
+$('todoInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('addTodo').click(); });
+$('todoList').addEventListener('click', e => {
+  const i = e.target.dataset.i;
+  if (i === undefined) return;
+  const list = loadTodos();
+  if (e.target.classList.contains('todo-check') || e.target.closest('.todo-check')) {
+    list[i].done = !list[i].done;
+    saveTodos(list);
+    renderTodos();
+  } else if (e.target.classList.contains('todo-del')) {
+    list.splice(i, 1);
+    saveTodos(list);
+    renderTodos();
+  }
+});
+renderTodos();
+
+// Rank
+$('calcRank').addEventListener('click', () => {
+  const g = num('gradeInput');
+  if (!Number.isFinite(g) || g < 0 || g > 20) {
+    show('rankResult', 'نمره معتبر بین ۰ تا ۲۰ وارد کن.', 'error');
+    return;
+  }
+  let rank, emoji, type;
+  if (g >= 19) { rank = 'عالی (A+)'; emoji = '🏆'; type = 'success'; }
+  else if (g >= 17) { rank = 'خیلی خوب (A)'; emoji = '⭐'; type = 'success'; }
+  else if (g >= 15) { rank = 'خوب (B)'; emoji = '👍'; type = ''; }
+  else if (g >= 12) { rank = 'متوسط (C)'; emoji = '📖'; type = 'warn'; }
+  else if (g >= 10) { rank = 'قابل قبول (D)'; emoji = '💪'; type = 'warn'; }
+  else { rank = 'نیاز به تلاش بیشتر'; emoji = '🔥'; type = 'error'; }
+  show('rankResult', `${emoji} نمره <strong>${g}</strong> → <strong>${rank}</strong>`, type);
+});
 </script>
-</body></html>
+</body>
+</html>
