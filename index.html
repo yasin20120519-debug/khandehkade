@@ -4,12 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
+<meta name="description" content="ابزارکده دانش‌آموزی">
 <title>ابزارکده دانش‌آموزی</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;padding:20px;background:#f0f4f8;color:#0f172a}h1{color:#4f46e5}</style>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4f8;--panel:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--primary:#6366f1;--soft:#eef2ff;--good:#10b981;--bad:#ef4444;--radius:18px}
+[data-theme=dark]{--bg:#0b1120;--panel:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--line:#334155;--primary:#818cf8;--soft:#1e1b4b;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.75}
+.container{width:min(1100px,calc(100% - 28px));margin:auto}
+header{background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff;padding:20px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:1.15rem;display:flex;gap:10px;align-items:center}
+.theme-btn{border:1px solid #fff6;background:#fff2;color:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}
+.hero{text-align:center;padding-top:28px}.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.5rem)}
+.hero p{color:#c7d2fe;margin:0}
+main{padding:28px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.tool h3{margin:0 0 6px}.desc{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
+.btn{border:0;border-radius:12px;background:var(--primary);color:#fff;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:12px;font:inherit}
+.btn.secondary{background:var(--soft);color:var(--primary)}
+.result{margin-top:12px;background:var(--soft);padding:12px;border-radius:12px;font-weight:700;min-height:44px}
+.clock{font-size:2.6rem;font-weight:800;text-align:center;direction:ltr}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
-<h1>در حال بازگردانی...</h1>
-<p>لطفاً چند ثانیه صبر کنید. فایل کامل در حال آپلود است.</p>
+<header><div class="container"><div class="top"><div class="brand">📚 ابزارکده دانش‌آموزی</div><button class="theme-btn" id="themeBtn">🌙 حالت شب</button></div>
+<div class="hero"><h1>درس خوندن، ساده‌تر و خفن‌تر</h1><p>ابزارهای کاربردی رایگان برای دانش‌آموزان</p></div></div></header>
+<main class="container"><div class="grid">
+<section class="tool"><h3>🧮 محاسبه معدل</h3><p class="desc">نمره و ضریب دروس</p>
+<div id="subjects"></div>
+<button class="btn secondary" id="addSubject">＋ درس</button>
+<button class="btn" id="calcGpa">محاسبه</button>
+<div class="result" id="gpaResult">نمره‌ها رو وارد کن.</div></section>
+<section class="tool"><h3>📊 درصد آزمون</h3>
+<div class="fields"><div class="field"><label>درست</label><input id="correct" type="number" value="0"></div><div class="field"><label>غلط</label><input id="wrong" type="number" value="0"></div><div class="field"><label>نزده</label><input id="blank" type="number" value="0"></div><div class="field"><label>کل</label><input id="total" type="number" value="20"></div></div>
+<button class="btn" id="calcPercent">محاسبه</button><div class="result" id="percentResult">اطلاعات آزمون</div></section>
+<section class="tool"><h3>⏱️ زمان‌سنج</h3>
+<input id="minutes" type="number" value="25" min="1" max="120" style="max-width:120px;margin:auto;display:block">
+<div class="clock" id="clock">25:00</div>
+<button class="btn" id="startTimer">شروع</button>
+<button class="btn secondary" id="pauseTimer">توقف</button>
+<button class="btn secondary" id="resetTimer">ریست</button>
+<div class="result" id="timerStatus">آماده</div></section>
+<section class="tool"><h3>🎲 انتخاب تصادفی</h3>
+<textarea id="pickList" rows="4" placeholder="هر خط یک اسم"></textarea>
+<button class="btn" id="pickOne">انتخاب کن</button>
+<div class="result" id="pickStatus">لیست بنویس</div></section>
+<section class="tool"><h3>✍️ شمارنده متن</h3>
+<textarea id="countText" rows="4" placeholder="متن..."></textarea>
+<div class="result" id="textStats">۰ کاراکتر</div></section>
+<section class="tool"><h3>🔢 ماشین‌حساب</h3>
+<input id="calcDisp" value="0" readonly style="direction:ltr;text-align:left;font-size:1.3rem;font-weight:800">
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px" id="calcGrid">
+<button class="btn secondary" data-k="C">C</button><button class="btn secondary" data-k="/">÷</button><button class="btn secondary" data-k="*">×</button><button class="btn secondary" data-k="-">−</button>
+<button class="btn secondary" data-k="7">7</button><button class="btn secondary" data-k="8">8</button><button class="btn secondary" data-k="9">9</button><button class="btn secondary" data-k="+">+</button>
+<button class="btn secondary" data-k="4">4</button><button class="btn secondary" data-k="5">5</button><button class="btn secondary" data-k="6">6</button><button class="btn" data-k="=">=</button>
+<button class="btn secondary" data-k="1">1</button><button class="btn secondary" data-k="2">2</button><button class="btn secondary" data-k="3">3</button><button class="btn secondary" data-k="0">0</button>
+</div></section>
+</div></main>
+<footer>ابزارکده دانش‌آموزی · رایگان برای دانش‌آموزان ایران</footer>
+<script>
+const $=id=>document.getElementById(id),num=id=>Number($(id).value);
+const themeKey='abzarkade-theme';
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(themeKey,t);$('themeBtn').textContent=t==='dark'?'☀️ روز':'🌙 شب'}
+setTheme(localStorage.getItem(themeKey)||'light');
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+function show(id,m){$(id).textContent=m}
+function addSub(){const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:1fr 80px 70px;gap:6px;margin-bottom:6px';d.innerHTML='<input placeholder="درس"><input type="number" min=0 max=20 step=.01 placeholder="نمره"><input type="number" min=.01 step=.1 value=1 placeholder="ضریب">';$('subjects').append(d)}
+addSub();addSub();
+$('addSubject').onclick=addSub;
+$('calcGpa').onclick=()=>{let s=0,w=0;for(const r of $('subjects').children){const i=r.querySelectorAll('input');const g=Number(i[1].value),c=Number(i[2].value);if(!Number.isFinite(g)||g<0||g>20||!(c>0)){show('gpaResult','نمره/ضریب نامعتبر');return}s+=g*c;w+=c}show('gpaResult','معدل: '+(s/w).toFixed(2)+' از ۲۰')};
+$('calcPercent').onclick=()=>{const c=num('correct'),w=num('wrong'),b=num('blank'),t=num('total');if(c+w+b!==t||t<=0){show('percentResult','مجموع باید برابر کل باشد');return}show('percentResult','درصد: '+(((c-w/3)/t)*100).toFixed(2)+'٪')};
+let rem=1500,iv=null;
+function paint(){const m=Math.floor(rem/60),s=rem%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(iv)return;iv=setInterval(()=>{rem--;paint();if(rem<=0){clearInterval(iv);iv=null;show('timerStatus','تمام شد!')}},1000);show('timerStatus','در حال اجرا')};
+$('pauseTimer').onclick=()=>{clearInterval(iv);iv=null;show('timerStatus','متوقف')};
+$('resetTimer').onclick=()=>{clearInterval(iv);iv=null;rem=(Math.floor(num('minutes'))||25)*60;paint();show('timerStatus','آماده')};
+paint();
+$('pickOne').onclick=()=>{const items=$('pickList').value.split(/\n/).map(s=>s.trim()).filter(Boolean);if(items.length<2){show('pickStatus','حداقل ۲ مورد');return}show('pickStatus','🎯 '+items[Math.floor(Math.random()*items.length)])};
+$('countText').oninput=()=>{const t=$('countText').value;const w=t.trim()?t.trim().split(/\s+/).length:0;show('textStats',t.length+' کاراکتر · '+w+' کلمه')};
+let expr='';
+$('calcGrid').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='C')expr='';else if(k==='='){try{expr=String(Function('return ('+expr.replace(/×/g,'*').replace(/÷/g,'/')+')')())}catch{expr='خطا'}}else{if(expr==='خطا')expr='';expr+=({'*':'×','/':'÷'}[k]||k)}$('calcDisp').value=expr||'0'};
+</script>
 </body>
 </html>
