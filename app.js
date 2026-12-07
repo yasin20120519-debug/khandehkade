@@ -22,8 +22,9 @@ $('fStart').onclick=()=>{fR=(Math.floor(+$('fMin').value)||25)*60;fT=fR;$('fgL')
 $('fEnd').onclick=()=>{clearInterval(fI);$('fov').classList.remove('on');$('fRes').textContent='زود تمام شد'};
 let tR=1500,tT=1500,tI,tM=25;function pT(){const m=Math.floor(tR/60),s=tR%60;$('clk').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('tBar').style.width=(tT?tR/tT*100:0)+'%'}
 document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');tM=+p.dataset.m;tR=tM*60;tT=tR;clearInterval(tI);tI=null;pT()});
-$('tGo').onclick=()=>{if(tI)return;tI=setInterval(()=>{tR--;pT();if(tR<=0){clearInterval(tI);tI=null;$('tSt').textContent='تمام!';if(tM>=20)mark();burst()}},1000);$('tSt').textContent='اجرا'};
-$('tPa').onclick=()=>{clearInterval(tI);tI=null;$('tSt').textContent='توقف'};$('tRe').onclick=()=>{clearInterval(tI);tI=null;tR=tM*60;tT=tR;pT();$('tSt').textContent='آماده'};pT();
+$('tGo').onclick=()=>{if(tI)return;if(tR<=0){tR=tM*60;tT=tR;pT()}tI=setInterval(()=>{tR=Math.max(0,tR-1);pT();if(tR===0){clearInterval(tI);tI=null;$('tSt').textContent='زمان تمام شد ✓';if(tM>=20)mark();burst()}},1000);$('tSt').textContent='در حال اجرا'};
+$('tPa').onclick=()=>{if(tI){clearInterval(tI);tI=null;$('tSt').textContent='متوقف شد'}};
+$('tRe').onclick=()=>{clearInterval(tI);tI=null;tR=tM*60;tT=tR;pT();$('tSt').textContent='آماده شروع'};pT();
 const tips=['۲ دقیقه راه برو و آب بنوش','گردن را ۱۰ بار بچرخان','به دوردست نگاه کن (۲۰-۲۰-۲۰)','۴ نفس عمیق','میز را ۳۰ ثانیه مرتب کن','دست‌ها را بکش','چشم‌ها را ۲۰ ثانیه ببند','لبخند بزن!'];
 const rx=['الان امتحانی در جریان نیست.','مغز مثل عضله است؛ استراحت = قدرت.','نفس بکش. شانه‌ها را شل کن.'];
 $('rNew').onclick=()=>{$('rTip').textContent=tips[Math.floor(Math.random()*tips.length)];unlock('rs');addXP(3,'استراحت')};
