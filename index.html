@@ -4,93 +4,549 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="description" content="ابزارکده دانش‌آموزی">
-<title>ابزارکده دانش‌آموزی</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="ابزارکده دانش‌آموزی — پلتفرم مطالعه با سیستم سطح، دستاورد، فلش‌کارت و حالت تمرکز">
+<title>ابزارکده دانش‌آموزی | سطح بالا شو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f0f4f8;--panel:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--primary:#6366f1;--soft:#eef2ff;--good:#10b981;--bad:#ef4444;--radius:18px}
-[data-theme=dark]{--bg:#0b1120;--panel:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--line:#334155;--primary:#818cf8;--soft:#1e1b4b;--good:#34d399;--bad:#f87171}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.75}
-.container{width:min(1100px,calc(100% - 28px));margin:auto}
-header{background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff;padding:20px 0 40px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;font-size:1.15rem;display:flex;gap:10px;align-items:center}
-.theme-btn{border:1px solid #fff6;background:#fff2;color:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}
-.hero{text-align:center;padding-top:28px}.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.5rem)}
-.hero p{color:#c7d2fe;margin:0}
-main{padding:28px 0 50px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.tool h3{margin:0 0 6px}.desc{color:var(--muted);font-size:.86rem;margin:0 0 12px}
-input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit}
+:root{
+  --bg:#070b14;--panel:#121a2b;--panel2:#0d1422;--text:#e8eefc;--muted:#8b9bb8;
+  --line:#243049;--primary:#7c6cff;--primary2:#a78bfa;--accent:#22d3ee;--good:#34d399;
+  --bad:#fb7185;--warn:#fbbf24;--xp:#f472b6;--shadow:0 20px 50px rgba(0,0,0,.45);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.75}
+body{background:
+  radial-gradient(1200px 600px at 90% -10%,rgba(124,108,255,.25),transparent 60%),
+  radial-gradient(900px 500px at -10% 20%,rgba(34,211,238,.12),transparent 50%),
+  var(--bg)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+input,select,textarea{
+  width:100%;background:#0a101c;border:1.5px solid var(--line);color:var(--text);
+  border-radius:12px;padding:11px 13px;outline:none
+}
+input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,108,255,.2)}
+.container{width:min(1120px,calc(100% - 28px));margin:auto}
+header{padding:18px 0 8px;position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.1rem}
+.logo{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 8px 24px rgba(124,108,255,.35)
+}
+.xp-bar-wrap{display:flex;align-items:center;gap:12px;min-width:min(320px,100%)}
+.xp-meta{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.xp-track{flex:1;height:10px;background:#1a2438;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--xp),var(--accent));transition:width .5s ease}
+.level-badge{
+  background:linear-gradient(135deg,var(--primary),var(--xp));color:#fff;font-weight:800;
+  border-radius:999px;padding:6px 12px;font-size:.85rem;box-shadow:0 6px 18px rgba(244,114,182,.25)
+}
+.hero{text-align:center;padding:36px 0 10px}
+.hero h1{
+  margin:0 0 10px;font-size:clamp(1.8rem,4.5vw,2.9rem);font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(90deg,#fff,var(--primary2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.hero p{margin:0 auto;max-width:560px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.pill{background:#121a2b;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:var(--muted)}
+main{padding:22px 0 60px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 16px;flex-wrap:wrap}
+.section-title h2{margin:0;font-size:1.25rem}
+.section-title p{margin:0;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;transition:transform .2s,border-color .2s
+}
+.card:hover{transform:translateY(-3px);border-color:#3b4a6a}
+.card::after{
+  content:'';position:absolute;inset:auto -20% -40% auto;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,108,255,.18),transparent 70%);pointer-events:none
+}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;background:#1a2438;flex-shrink:0}
+.card h3{margin:0;font-size:1.08rem}
+.desc{color:var(--muted);font-size:.86rem;margin:0 0 14px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
-.btn{border:0;border-radius:12px;background:var(--primary);color:#fff;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:12px;font:inherit}
-.btn.secondary{background:var(--soft);color:var(--primary)}
-.result{margin-top:12px;background:var(--soft);padding:12px;border-radius:12px;font-weight:700;min-height:44px}
-.clock{font-size:2.6rem;font-weight:800;text-align:center;direction:ltr}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.btn{
+  background:linear-gradient(135deg,var(--primary),#635bff);color:#fff;border-radius:12px;
+  padding:11px 16px;font-weight:700;margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#1a2438;color:var(--text);border:1px solid var(--line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-row .btn{margin:0;flex:1;min-width:110px}
+.result{
+  margin-top:12px;background:#0a101c;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;min-height:48px;font-weight:700;font-size:.93rem
+}
+.result.ok{border-color:rgba(52,211,153,.4);color:var(--good)}
+.result.bad{border-color:rgba(251,113,133,.4);color:var(--bad)}
+.clock{
+  font-size:3rem;font-weight:800;text-align:center;direction:ltr;margin:10px 0;
+  background:linear-gradient(90deg,var(--primary2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.progress{height:8px;background:#1a2438;border-radius:99px;overflow:hidden;margin:8px auto 12px;max-width:240px}
+.progress>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s linear}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ach{
+  background:#0a101c;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;
+  opacity:.45;filter:grayscale(1);transition:.25s
+}
+.ach.on{opacity:1;filter:none;border-color:rgba(124,108,255,.5);box-shadow:0 0 0 1px rgba(124,108,255,.15)}
+.ach .e{font-size:1.6rem}
+.ach .t{font-size:.78rem;font-weight:700;margin-top:4px}
+.flash-card{
+  min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;
+  background:#0a101c;border:1px dashed #3b4a6a;border-radius:16px;cursor:pointer;user-select:none
+}
+.flash-card .hint{font-size:.8rem;color:var(--muted);margin-top:8px}
+.streak{
+  display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(244,114,182,.12),rgba(124,108,255,.12));
+  border:1px solid rgba(244,114,182,.25);border-radius:14px;padding:12px 14px;margin-bottom:16px
+}
+#shareCard{width:100%;max-width:360px;border-radius:16px;border:1px solid var(--line)}
+.focus-overlay{
+  position:fixed;inset:0;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);
+  z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center
+}
+.focus-overlay.on{display:flex}
+.focus-overlay .clock{font-size:clamp(3rem,12vw,5rem)}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:#1a2438;border:1px solid var(--line);padding:12px 18px;border-radius:14px;
+  font-weight:700;z-index:60;transition:.25s;pointer-events:none
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;border-top:1px solid var(--line)}
+.rows{display:grid;gap:8px}
+.subject{display:grid;grid-template-columns:1fr 80px 70px 34px;gap:6px}
+.subject input{padding:9px}
+.remove{background:transparent;color:var(--bad);font-size:1.2rem}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 </style>
 </head>
 <body>
-<header><div class="container"><div class="top"><div class="brand">📚 ابزارکده دانش‌آموزی</div><button class="theme-btn" id="themeBtn">🌙 حالت شب</button></div>
-<div class="hero"><h1>درس خوندن، ساده‌تر و خفن‌تر</h1><p>ابزارهای کاربردی رایگان برای دانش‌آموزان</p></div></div></header>
-<main class="container"><div class="grid">
-<section class="tool"><h3>🧮 محاسبه معدل</h3><p class="desc">نمره و ضریب دروس</p>
-<div id="subjects"></div>
-<button class="btn secondary" id="addSubject">＋ درس</button>
-<button class="btn" id="calcGpa">محاسبه</button>
-<div class="result" id="gpaResult">نمره‌ها رو وارد کن.</div></section>
-<section class="tool"><h3>📊 درصد آزمون</h3>
-<div class="fields"><div class="field"><label>درست</label><input id="correct" type="number" value="0"></div><div class="field"><label>غلط</label><input id="wrong" type="number" value="0"></div><div class="field"><label>نزده</label><input id="blank" type="number" value="0"></div><div class="field"><label>کل</label><input id="total" type="number" value="20"></div></div>
-<button class="btn" id="calcPercent">محاسبه</button><div class="result" id="percentResult">اطلاعات آزمون</div></section>
-<section class="tool"><h3>⏱️ زمان‌سنج</h3>
-<input id="minutes" type="number" value="25" min="1" max="120" style="max-width:120px;margin:auto;display:block">
-<div class="clock" id="clock">25:00</div>
-<button class="btn" id="startTimer">شروع</button>
-<button class="btn secondary" id="pauseTimer">توقف</button>
-<button class="btn secondary" id="resetTimer">ریست</button>
-<div class="result" id="timerStatus">آماده</div></section>
-<section class="tool"><h3>🎲 انتخاب تصادفی</h3>
-<textarea id="pickList" rows="4" placeholder="هر خط یک اسم"></textarea>
-<button class="btn" id="pickOne">انتخاب کن</button>
-<div class="result" id="pickStatus">لیست بنویس</div></section>
-<section class="tool"><h3>✍️ شمارنده متن</h3>
-<textarea id="countText" rows="4" placeholder="متن..."></textarea>
-<div class="result" id="textStats">۰ کاراکتر</div></section>
-<section class="tool"><h3>🔢 ماشین‌حساب</h3>
-<input id="calcDisp" value="0" readonly style="direction:ltr;text-align:left;font-size:1.3rem;font-weight:800">
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px" id="calcGrid">
-<button class="btn secondary" data-k="C">C</button><button class="btn secondary" data-k="/">÷</button><button class="btn secondary" data-k="*">×</button><button class="btn secondary" data-k="-">−</button>
-<button class="btn secondary" data-k="7">7</button><button class="btn secondary" data-k="8">8</button><button class="btn secondary" data-k="9">9</button><button class="btn secondary" data-k="+">+</button>
-<button class="btn secondary" data-k="4">4</button><button class="btn secondary" data-k="5">5</button><button class="btn secondary" data-k="6">6</button><button class="btn" data-k="=">=</button>
-<button class="btn secondary" data-k="1">1</button><button class="btn secondary" data-k="2">2</button><button class="btn secondary" data-k="3">3</button><button class="btn secondary" data-k="0">0</button>
-</div></section>
-</div></main>
-<footer>ابزارکده دانش‌آموزی · رایگان برای دانش‌آموزان ایران</footer>
+<header>
+  <div class="container">
+    <div class="top">
+      <div class="brand"><div class="logo">⚡</div><span>ابزارکده دانش‌آموزی</span></div>
+      <div class="xp-bar-wrap">
+        <span class="level-badge" id="levelBadge">Lv 1</span>
+        <div style="flex:1">
+          <div class="xp-meta"><span id="xpText">0 / 100 XP</span></div>
+          <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero">
+      <h1>این فقط ماشین‌حساب نمره نیست</h1>
+      <p>سیستم سطح، دستاورد، فلش‌کارت هوشمند و حالت تمرکز — مخصوص درس خوندن واقعی</p>
+      <div class="pills">
+        <span class="pill">🎮 گیمیفیکیشن</span>
+        <span class="pill">🧠 فلش‌کارت SRS</span>
+        <span class="pill">🎯 حالت تمرکز</span>
+        <span class="pill">🏆 دستاوردها</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="streak" id="streakBox">
+    <div style="font-size:1.6rem">🔥</div>
+    <div>
+      <div style="font-weight:800" id="streakTitle">استریک مطالعه: ۰ روز</div>
+      <div style="font-size:.85rem;color:var(--muted)" id="streakSub">امروز یه جلسه مطالعه تموم کن تا استریک شروع بشه</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div>
+      <h2>ابزارهای خاص</h2>
+      <p>چیزهایی که معمولاً تو سایت‌های معمولی دانش‌آموزی نیست</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-h"><div class="icon">🎯</div><div><h3>حالت تمرکز کامل</h3></div></div>
+      <p class="desc">کل صفحه قفل می‌شه. فقط تایمر و هدف. حواس‌پرتی ممنوع.</p>
+      <div class="fields">
+        <div class="field"><label>مدت (دقیقه)</label><input id="focusMin" type="number" min="1" max="120" value="25"></div>
+        <div class="field"><label>هدف این جلسه</label><input id="focusGoal" type="text" placeholder="مثلاً: فصل ۲ فیزیک" maxlength="40"></div>
+      </div>
+      <button class="btn" id="startFocus">ورود به حالت تمرکز</button>
+      <div class="result" id="focusResult">یک هدف بنویس و شروع کن.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div class="icon">🧠</div><div><h3>فلش‌کارت هوشمند</h3></div></div>
+      <p class="desc">مرور فاصله‌دار: کارت‌هایی که بلد نیستی زودتر دوباره میان.</p>
+      <div class="fields">
+        <div class="field" style="grid-column:1/-1"><label>روی کارت</label><input id="fcFront" placeholder="سؤال / واژه"></div>
+        <div class="field" style="grid-column:1/-1"><label>پشت کارت</label><input id="fcBack" placeholder="جواب"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" id="fcAdd">＋ افزودن کارت</button>
+        <button class="btn" id="fcStart">شروع مرور</button>
+      </div>
+      <div class="flash-card" id="fcCard" style="margin-top:12px;display:none">
+        <div>
+          <div id="fcText" style="font-size:1.15rem;font-weight:700"></div>
+          <div class="hint" id="fcHint">برای دیدن جواب کلیک کن</div>
+        </div>
+      </div>
+      <div class="btn-row" id="fcRate" style="display:none">
+        <button class="btn ghost" id="fcHard">بلد نیستم</button>
+        <button class="btn" id="fcEasy">بلدم ✓</button>
+      </div>
+      <div class="result" id="fcStatus">هنوز کارتی نداری. یکی بساز.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div class="icon">⚡</div><div><h3>چالش روزانه</h3></div></div>
+      <p class="desc">هر روز یک مأموریت تصادفی. انجام بده و XP بگیر.</p>
+      <div class="result" id="challengeText" style="font-size:1.02rem">در حال بارگذاری...</div>
+      <div class="btn-row">
+        <button class="btn" id="challengeDone">انجام دادم ✓</button>
+        <button class="btn ghost" id="challengeSkip">رد کردن (−XP)</button>
+      </div>
+      <div class="result" id="challengeStatus">چالش امروز رو کامل کن.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div class="icon">🖼️</div><div><h3>کارت نتیجه قابل اشتراک</h3></div></div>
+      <p class="desc">نمره‌ت رو به یه کارت گرافیکی تبدیل کن و اسکرین‌شات بگیر / ذخیره کن.</p>
+      <div class="fields">
+        <div class="field"><label>عنوان</label><input id="shareTitle" value="معدل ترم"></div>
+        <div class="field"><label>نمره / نتیجه</label><input id="shareScore" value="18.5"></div>
+        <div class="field" style="grid-column:1/-1"><label>زیرنویس</label><input id="shareSub" value="ادامه بده، داری می‌ترکونی 🔥"></div>
+      </div>
+      <button class="btn" id="makeCard">ساخت کارت</button>
+      <div style="margin-top:12px;text-align:center">
+        <canvas id="shareCard" width="720" height="420" style="width:100%;max-width:360px;border-radius:16px;border:1px solid var(--line);display:none"></canvas>
+      </div>
+      <div class="result" id="shareStatus">بعد از ساخت، روش راست‌کلیک کن و ذخیره تصویر بزن.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div class="icon">🧮</div><div><h3>محاسبه معدل + XP</h3></div></div>
+      <p class="desc">معدل بزن؛ اگر بالای ۱۷ باشه دستاورد و XP می‌گیری.</p>
+      <div id="subjects" class="rows"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="addSubject">＋ درس</button>
+        <button class="btn" id="calcGpa">محاسبه معدل</button>
+      </div>
+      <div class="result" id="gpaResult">نمره‌ها رو وارد کن.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div class="icon">📊</div><div><h3>درصد آزمون</h3></div></div>
+      <p class="desc">با نمره منفی یک‌سوم. درصد خوب = XP بیشتر.</p>
+      <div class="fields">
+        <div class="field"><label>درست</label><input id="correct" type="number" min="0" value="0"></div>
+        <div class="field"><label>غلط</label><input id="wrong" type="number" min="0" value="0"></div>
+        <div class="field"><label>نزده</label><input id="blank" type="number" min="0" value="0"></div>
+        <div class="field"><label>کل سؤال</label><input id="total" type="number" min="1" value="20"></div>
+      </div>
+      <button class="btn" id="calcPercent">محاسبه درصد</button>
+      <div class="result" id="percentResult">اطلاعات آزمون رو وارد کن.</div>
+    </section>
+
+    <section class="card" style="grid-column:1/-1">
+      <div class="card-h"><div class="icon">🏆</div><div><h3>تالار دستاوردها</h3></div></div>
+      <p class="desc">با درس خوندن و استفاده از ابزارها آنلاک می‌شن. تو سایت‌های معمولی اینو نمی‌بینی.</p>
+      <div class="ach-grid" id="achGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>ابزارکده دانش‌آموزی</strong> · نه فقط ابزار، یه سیستم پیشرفت<br>
+    <span style="opacity:.7">داده فقط روی دستگاه خودت ذخیره می‌شه · بدون ثبت‌نام</span>
+  </div>
+</footer>
+
+<div class="focus-overlay" id="focusOverlay">
+  <div style="color:var(--muted);margin-bottom:8px" id="focusGoalLive"></div>
+  <div class="clock" id="focusClock">25:00</div>
+  <div class="progress"><i id="focusBar"></i></div>
+  <div style="color:var(--muted);margin-bottom:18px">حالت تمرکز فعال است · از صفحه خارج نشو</div>
+  <button class="btn ghost" id="endFocus">پایان زودهنگام</button>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
 <script>
-const $=id=>document.getElementById(id),num=id=>Number($(id).value);
-const themeKey='abzarkade-theme';
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(themeKey,t);$('themeBtn').textContent=t==='dark'?'☀️ روز':'🌙 شب'}
-setTheme(localStorage.getItem(themeKey)||'light');
-$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-function show(id,m){$(id).textContent=m}
-function addSub(){const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:1fr 80px 70px;gap:6px;margin-bottom:6px';d.innerHTML='<input placeholder="درس"><input type="number" min=0 max=20 step=.01 placeholder="نمره"><input type="number" min=.01 step=.1 value=1 placeholder="ضریب">';$('subjects').append(d)}
-addSub();addSub();
-$('addSubject').onclick=addSub;
-$('calcGpa').onclick=()=>{let s=0,w=0;for(const r of $('subjects').children){const i=r.querySelectorAll('input');const g=Number(i[1].value),c=Number(i[2].value);if(!Number.isFinite(g)||g<0||g>20||!(c>0)){show('gpaResult','نمره/ضریب نامعتبر');return}s+=g*c;w+=c}show('gpaResult','معدل: '+(s/w).toFixed(2)+' از ۲۰')};
-$('calcPercent').onclick=()=>{const c=num('correct'),w=num('wrong'),b=num('blank'),t=num('total');if(c+w+b!==t||t<=0){show('percentResult','مجموع باید برابر کل باشد');return}show('percentResult','درصد: '+(((c-w/3)/t)*100).toFixed(2)+'٪')};
-let rem=1500,iv=null;
-function paint(){const m=Math.floor(rem/60),s=rem%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-$('startTimer').onclick=()=>{if(iv)return;iv=setInterval(()=>{rem--;paint();if(rem<=0){clearInterval(iv);iv=null;show('timerStatus','تمام شد!')}},1000);show('timerStatus','در حال اجرا')};
-$('pauseTimer').onclick=()=>{clearInterval(iv);iv=null;show('timerStatus','متوقف')};
-$('resetTimer').onclick=()=>{clearInterval(iv);iv=null;rem=(Math.floor(num('minutes'))||25)*60;paint();show('timerStatus','آماده')};
-paint();
-$('pickOne').onclick=()=>{const items=$('pickList').value.split(/\n/).map(s=>s.trim()).filter(Boolean);if(items.length<2){show('pickStatus','حداقل ۲ مورد');return}show('pickStatus','🎯 '+items[Math.floor(Math.random()*items.length)])};
-$('countText').oninput=()=>{const t=$('countText').value;const w=t.trim()?t.trim().split(/\s+/).length:0;show('textStats',t.length+' کاراکتر · '+w+' کلمه')};
-let expr='';
-$('calcGrid').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='C')expr='';else if(k==='='){try{expr=String(Function('return ('+expr.replace(/×/g,'*').replace(/÷/g,'/')+')')())}catch{expr='خطا'}}else{if(expr==='خطا')expr='';expr+=({'*':'×','/':'÷'}[k]||k)}$('calcDisp').value=expr||'0'};
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d }catch{ return d } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+const KEY = {
+  xp: 'ak_xp', level: 'ak_level', streak: 'ak_streak', lastStudy: 'ak_last_study',
+  ach: 'ak_ach', cards: 'ak_cards', challenge: 'ak_challenge'
+};
+function xpForLevel(lv){ return 100 + (lv-1)*40 }
+function getXP(){ return store.get(KEY.xp, 0) }
+function getLevel(){ return store.get(KEY.level, 1) }
+function renderXP(){
+  const xp = getXP(), lv = getLevel(), need = xpForLevel(lv);
+  $('levelBadge').textContent = 'Lv ' + lv;
+  $('xpText').textContent = xp + ' / ' + need + ' XP';
+  $('xpFill').style.width = Math.min(100, (xp/need)*100) + '%';
+}
+function addXP(n, reason){
+  let xp = getXP() + n, lv = getLevel(), need = xpForLevel(lv);
+  let leveled = false;
+  while(xp >= need){ xp -= need; lv += 1; need = xpForLevel(lv); leveled = true }
+  store.set(KEY.xp, xp); store.set(KEY.level, lv); renderXP();
+  toast((reason||'پیشرفت') + '  ·  +' + n + ' XP');
+  if(leveled){ toast('سطح جدید! Lv ' + lv + ' 🚀'); burst() }
+  unlockCheck();
+}
+const ACH = [
+  {id:'first_focus', e:'🎯', t:'اولین تمرکز'},
+  {id:'streak3', e:'🔥', t:'استریک ۳ روزه'},
+  {id:'streak7', e:'💥', t:'استریک ۷ روزه'},
+  {id:'gpa17', e:'🏅', t:'معدل ۱۷+'},
+  {id:'pct80', e:'📈', t:'درصد ۸۰+'},
+  {id:'cards5', e:'🧠', t:'۵ فلش‌کارت'},
+  {id:'challenge', e:'⚡', t:'چالش روزانه'},
+  {id:'level5', e:'👑', t:'رسیدن به Lv ۵'},
+];
+function getAch(){ return store.get(KEY.ach, {}) }
+function unlock(id){
+  const a = getAch(); if(a[id]) return;
+  a[id] = Date.now(); store.set(KEY.ach, a); renderAch();
+  toast('دستاورد باز شد! ' + (ACH.find(x=>x.id===id)||{}).t);
+  burst(); addXP(25, 'دستاورد');
+}
+function renderAch(){
+  const a = getAch();
+  $('achGrid').innerHTML = ACH.map(x =>
+    '<div class="ach '+(a[x.id]?'on':'')+'"><div class="e">'+x.e+'</div><div class="t">'+x.t+'</div></div>'
+  ).join('');
+}
+function unlockCheck(){
+  if(getLevel() >= 5) unlock('level5');
+  const st = store.get(KEY.streak, 0);
+  if(st >= 3) unlock('streak3');
+  if(st >= 7) unlock('streak7');
+  const cards = store.get(KEY.cards, []);
+  if(cards.length >= 5) unlock('cards5');
+}
+function todayStr(){
+  const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function markStudy(){
+  const last = store.get(KEY.lastStudy, null);
+  const today = todayStr();
+  if(last === today) return;
+  let streak = store.get(KEY.streak, 0);
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yStr = y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  streak = (last === yStr) ? streak + 1 : 1;
+  store.set(KEY.streak, streak); store.set(KEY.lastStudy, today);
+  renderStreak(); unlockCheck();
+  addXP(15, 'جلسه مطالعه');
+}
+function renderStreak(){
+  const s = store.get(KEY.streak, 0);
+  $('streakTitle').textContent = 'استریک مطالعه: ' + s + ' روز';
+  $('streakSub').textContent = s ? 'ادامه بده تا نسوزه 🔥' : 'امروز یه جلسه تموم کن تا استریک شروع بشه';
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._tm); toast._tm = setTimeout(()=>t.classList.remove('on'), 2400);
+}
+function burst(){
+  const box = $('confetti'); box.innerHTML = '';
+  for(let i=0;i<28;i++){
+    const p = document.createElement('i');
+    p.style.cssText = `position:absolute;top:-10px;left:${Math.random()*100}%;width:8px;height:8px;border-radius:${Math.random()>.5?'50%':'2px'};background:hsl(${Math.random()*360},90%,65%);animation:fall ${1+Math.random()}s linear forwards`;
+    box.appendChild(p);
+  }
+  setTimeout(()=>box.innerHTML='', 1200);
+}
+const style = document.createElement('style');
+style.textContent = '@keyframes fall{to{transform:translateY(100vh) rotate(400deg);opacity:0}}';
+document.head.appendChild(style);
+let focusIv=null, focusRem=0, focusTotal=0;
+function paintFocus(){
+  const m=Math.floor(focusRem/60), s=focusRem%60;
+  $('focusClock').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('focusBar').style.width = (focusTotal? (focusRem/focusTotal)*100 : 0)+'%';
+}
+$('startFocus').onclick = ()=>{
+  const mins = Math.floor(Number($('focusMin').value))||25;
+  const goal = $('focusGoal').value.trim() || 'تمرکز عمیق';
+  focusRem = mins*60; focusTotal = focusRem;
+  $('focusGoalLive').textContent = 'هدف: ' + goal;
+  $('focusOverlay').classList.add('on');
+  paintFocus();
+  clearInterval(focusIv);
+  focusIv = setInterval(()=>{
+    focusRem--; paintFocus();
+    if(focusRem<=0){
+      clearInterval(focusIv); focusIv=null;
+      $('focusOverlay').classList.remove('on');
+      markStudy(); unlock('first_focus');
+      $('focusResult').className='result ok';
+      $('focusResult').textContent = 'جلسه تمرکز تمام شد! +XP و استریک ثبت شد.';
+      burst();
+    }
+  },1000);
+};
+$('endFocus').onclick = ()=>{
+  clearInterval(focusIv); focusIv=null;
+  $('focusOverlay').classList.remove('on');
+  $('focusResult').textContent = 'تمرکز زودتر تموم شد. بازم تلاش کن.';
+};
+function getCards(){ return store.get(KEY.cards, []) }
+function saveCards(c){ store.set(KEY.cards, c); unlockCheck() }
+let review=[], reviewIdx=0, flipped=false;
+$('fcAdd').onclick = ()=>{
+  const f=$('fcFront').value.trim(), b=$('fcBack').value.trim();
+  if(!f||!b){ $('fcStatus').textContent='روی کارت و پشت کارت لازم است.'; return }
+  const cards=getCards();
+  cards.push({f,b,due:Date.now(), ease:0});
+  saveCards(cards);
+  $('fcFront').value=''; $('fcBack').value='';
+  $('fcStatus').textContent = cards.length + ' کارت ذخیره شد.';
+  if(cards.length>=5) unlock('cards5');
+  addXP(5, 'ساخت فلش‌کارت');
+};
+function dueCards(){
+  const now=Date.now();
+  return getCards().map((c,i)=>({...c,i})).filter(c=>c.due<=now);
+}
+$('fcStart').onclick = ()=>{
+  review = dueCards();
+  if(!review.length){ review = getCards().map((c,i)=>({...c,i})); }
+  if(!review.length){ $('fcStatus').textContent='اول چند کارت بساز.'; return }
+  reviewIdx=0; flipped=false; showCard();
+};
+function showCard(){
+  const c=review[reviewIdx]; if(!c) return;
+  $('fcCard').style.display='grid'; $('fcRate').style.display='none';
+  $('fcText').textContent=c.f; $('fcHint').textContent='برای دیدن جواب کلیک کن';
+  $('fcStatus').textContent = (reviewIdx+1)+' / '+review.length;
+  flipped=false;
+}
+$('fcCard').onclick = ()=>{
+  if(!review.length) return;
+  const c=review[reviewIdx];
+  if(!flipped){ flipped=true; $('fcText').textContent=c.b; $('fcHint').textContent='جواب'; $('fcRate').style.display='flex' }
+};
+function rate(hard){
+  const cards=getCards(); const c=review[reviewIdx]; if(!c) return;
+  const item=cards[c.i];
+  if(hard){ item.ease=Math.max(0,(item.ease||0)-1); item.due=Date.now()+10*60*1000 }
+  else { item.ease=(item.ease||0)+1; item.due=Date.now()+ Math.pow(2,item.ease)*60*60*1000 }
+  saveCards(cards);
+  reviewIdx++;
+  if(reviewIdx>=review.length){
+    $('fcCard').style.display='none'; $('fcRate').style.display='none';
+    $('fcStatus').textContent='مرور تموم شد!'; addXP(12, 'مرور فلش‌کارت'); markStudy();
+  } else showCard();
+}
+$('fcHard').onclick=()=>rate(true);
+$('fcEasy').onclick=()=>rate(false);
+const CHALLENGES = [
+  '۱۵ دقیقه بدون موبایل درس بخوان',
+  'یک صفحه خلاصه‌نویسی کن',
+  '۱۰ فلش‌کارت مرور کن (یا بساز)',
+  'یک مبحث سخت را برای دوستت توضیح بده',
+  '۲۰ تست زمان‌دار بزن',
+  'میز مطالعه‌ات را مرتب کن و ۲۵ دقیقه تمرکز کن',
+  'فرمول‌های یک فصل را از حفظ بنویس',
+  'یک ساعت زودتر از خواب معمول بیدار شو و درس بخوان',
+];
+function challengeKey(){ return todayStr() }
+function loadChallenge(){
+  const data = store.get(KEY.challenge, {});
+  const day = challengeKey();
+  if(data.day !== day){
+    const text = CHALLENGES[Math.floor(Math.random()*CHALLENGES.length)];
+    store.set(KEY.challenge, {day, text, done:false});
+    return {text, done:false};
+  }
+  return data;
+}
+function renderChallenge(){
+  const c = loadChallenge();
+  $('challengeText').textContent = c.text;
+  if(c.done){
+    $('challengeStatus').className='result ok';
+    $('challengeStatus').textContent='چالش امروز انجام شده ✅';
+  }
+}
+$('challengeDone').onclick = ()=>{
+  const c = loadChallenge();
+  if(c.done){ toast('قبلاً انجامش دادی'); return }
+  store.set(KEY.challenge, {...c, done:true});
+  unlock('challenge'); addXP(30, 'چالش روزانه'); markStudy();
+  renderChallenge();
+};
+$('challengeSkip').onclick = ()=>{ toast('اشکالی نداره، فردا یه چالش جدید میاد'); };
+$('makeCard').onclick = ()=>{
+  const canvas = $('shareCard');
+  const ctx = canvas.getContext('2d');
+  const W=720,H=420; canvas.width=W; canvas.height=H; canvas.style.display='block';
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#1e1b4b'); g.addColorStop(.5,'#312e81'); g.addColorStop(1,'#0f172a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(34,211,238,.15)'; ctx.beginPath(); ctx.arc(120,80,90,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(244,114,182,.18)'; ctx.beginPath(); ctx.arc(600,340,110,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#c7d2fe'; ctx.font='600 28px Vazirmatn,Tahoma'; ctx.textAlign='center';
+  ctx.fillText($('shareTitle').value || 'نتیجه', W/2, 90);
+  ctx.fillStyle='#fff'; ctx.font='800 96px Vazirmatn,Tahoma';
+  ctx.fillText($('shareScore').value || '—', W/2, 220);
+  ctx.fillStyle='#a5b4fc'; ctx.font='600 26px Vazirmatn,Tahoma';
+  ctx.fillText($('shareSub').value || '', W/2, 290);
+  ctx.fillStyle='rgba(255,255,255,.45)'; ctx.font='500 20px Vazirmatn,Tahoma';
+  ctx.fillText('ابزارکده دانش‌آموزی', W/2, 370);
+  $('shareStatus').textContent = 'کارت آماده است — راست‌کلیک → ذخیره تصویر';
+  addXP(8, 'ساخت کارت');
+};
+function addSubject(name='', g='', c='1'){
+  const d=document.createElement('div'); d.className='subject';
+  d.innerHTML = `<input placeholder="نام درس" value="${name}"><input type="number" min="0" max="20" step=".01" placeholder="نمره" value="${g}"><input type="number" min=".01" step=".1" value="${c}" placeholder="ضریب"><button class="remove" type="button">×</button>`;
+  $('subjects').appendChild(d);
+}
+$('addSubject').onclick=()=>addSubject();
+$('subjects').onclick=e=>{ if(e.target.classList.contains('remove') && $('subjects').children.length>1) e.target.parentElement.remove() };
+addSubject('ریاضی'); addSubject('علوم');
+$('calcGpa').onclick=()=>{
+  let sum=0,w=0;
+  for(const r of $('subjects').children){
+    const i=r.querySelectorAll('input'); const g=Number(i[1].value), c=Number(i[2].value);
+    if(i[1].value===''||!Number.isFinite(g)||g<0||g>20||!(c>0)){ $('gpaResult').textContent='نمره/ضریب نامعتبر'; $('gpaResult').className='result bad'; return }
+    sum+=g*c; w+=c;
+  }
+  const avg=sum/w;
+  $('gpaResult').className='result ok';
+  $('gpaResult').textContent='معدل وزنی: '+avg.toFixed(2)+' از ۲۰';
+  if(avg>=17){ unlock('gpa17'); addXP(20, 'معدل عالی') } else addXP(6, 'محاسبه معدل');
+};
+$('calcPercent').onclick=()=>{
+  const c=Number($('correct').value), w=Number($('wrong').value), b=Number($('blank').value), t=Number($('total').value);
+  if(!Number.isInteger(c+w+b) || c+w+b!==t || t<=0){ $('percentResult').textContent='مجموع باید برابر کل باشد'; $('percentResult').className='result bad'; return }
+  const pct=((c-w/3)/t)*100;
+  $('percentResult').className='result ok';
+  $('percentResult').textContent='درصد آزمون: '+pct.toFixed(2)+'٪';
+  if(pct>=80){ unlock('pct80'); addXP(18, 'درصد عالی') } else addXP(6, 'محاسبه درصد');
+};
+renderXP(); renderAch(); renderStreak(); renderChallenge(); unlockCheck();
+$('fcStatus').textContent = getCards().length ? (getCards().length+' کارت داری — مرور را شروع کن') : 'هنوز کارتی نداری. یکی بساز.';
 </script>
 </body>
 </html>
