@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#0f172a">
 <title>ابزارکده دانش‌آموزی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="data:text/css,body{font-family:Vazirmatn,Tahoma,sans-serif}">
 <style>
 :root{--bg:#070b14;--panel:#121a2b;--text:#e8eefc;--muted:#8b9bb8;--line:#243049;--p:#7c6cff;--p2:#a78bfa;--ac:#22d3ee;--good:#34d399;--bad:#fb7185;--xp:#f472b6;--r:16px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 400px at 90% 0,rgba(124,108,255,.2),transparent),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
 button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 input,textarea{width:100%;background:#0a101c;border:1.5px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px;outline:none}
-input:focus,textarea:focus{border-color:var(--p)}
-textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--p)}textarea{min-height:80px;resize:vertical}
 .wrap{width:min(1100px,calc(100% - 22px));margin:auto}
 header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.88);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -82,21 +82,19 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <div class="hero"><h1>پلتفرم کامل مطالعه</h1><p>تمرکز · استراحت · فلش‌کارت · چالش · دستاورد · کلی ابزار</p></div>
 <div class="quote" id="qt"></div>
 <div class="streak"><span style="font-size:1.4rem">🔥</span><div><b id="stT">استریک: ۰ روز</b><div style="font-size:.8rem;color:var(--muted)" id="stS">امروز جلسه تموم کن</div></div></div>
-
 <div class="sec" id="pg">پیشرفت</div><p class="sub">چالش روزانه و کارت اشتراک</p>
 <div class="grid">
 <section class="card"><h3>⚡ چالش روزانه</h3><p class="desc">هر روز یک مأموریت</p>
 <div class="res" id="chT">...</div>
 <div class="row"><button class="btn" id="chOk">انجام دادم</button><button class="btn g" id="chSk">رد</button></div>
 <div class="res" id="chS">چالش رو کامل کن</div></section>
-<section class="card"><h3>🖼️ کارت نتیجه</h3><p class="desc">نمره → تصویر قابل ذخیره</p>
+<section class="card"><h3>🖼️ کارت نتیجه</h3><p class="desc">نمره → تصویر</p>
 <div class="fields"><div><label>عنوان</label><input id="shTi" value="معدل"></div><div><label>نتیجه</label><input id="shSc" value="18.5"></div>
 <div class="full"><label>زیرنویس</label><input id="shSu" value="داری می‌ترکونی 🔥"></div></div>
 <button class="btn" id="mkCard">ساخت</button>
 <canvas id="cv" width="720" height="400" style="width:100%;max-width:300px;margin-top:8px;border-radius:12px;border:1px solid var(--line);display:none"></canvas>
 <div class="res" id="shS">بعد ساخت ذخیره کن</div></section>
 </div>
-
 <div class="sec" id="fo">تمرکز</div><p class="sub">قفل صفحه + پومودورو</p>
 <div class="grid">
 <section class="card"><h3>🎯 تمرکز کامل</h3><p class="desc">صفحه قفل می‌شود</p>
@@ -109,7 +107,6 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <div class="row"><button class="btn" id="tGo">▶</button><button class="btn g" id="tPa">⏸</button><button class="btn g" id="tRe">↺</button></div>
 <div class="res" id="tSt">آماده</div></section>
 </div>
-
 <div class="sec" id="re">🛋 منطقه استراحت</div><p class="sub">نفس بکش، کش بیار، ریلکس کن</p>
 <div class="grid">
 <section class="card"><h3>🫁 تنفس</h3><p class="desc">۴ ثانیه دم / بازدم</p>
@@ -129,7 +126,6 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <div class="res" id="rxT">دکمه ریلکس</div>
 <button class="btn" id="rxB">حالت ریلکس</button></section>
 </div>
-
 <div class="sec" id="fc">فلش‌کارت</div><p class="sub">مرور فاصله‌دار</p>
 <section class="card"><h3>🧠 SRS</h3><p class="desc">کارت بساز و مرور کن</p>
 <label>روی کارت</label><input id="ff" placeholder="سؤال">
@@ -138,7 +134,6 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <div class="flash" id="fCd" style="display:none;margin-top:8px"><div><div id="fTx" style="font-weight:700"></div><div style="color:var(--muted);font-size:.78rem" id="fHi">کلیک=جواب</div></div></div>
 <div class="row" id="fRt" style="display:none"><button class="btn g" id="fHd">بلد نیستم</button><button class="btn" id="fEz">بلدم</button></div>
 <div class="res" id="fSt">کارتی نداری</div></section>
-
 <div class="sec" id="ca">محاسبات</div><p class="sub">معدل، درصد، نمره لازم، تبدیل</p>
 <div class="grid">
 <section class="card"><h3>🧮 معدل</h3><p class="desc">نمره + ضریب</p>
@@ -158,7 +153,6 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <div class="row"><button class="btn" id="toP">→ %</button><button class="btn g" id="to2">→ ۲۰</button></div>
 <div class="res" id="cRes">یکی را وارد کن</div></section>
 </div>
-
 <div class="sec" id="to">ابزارهای بیشتر</div><p class="sub">لیست، یادداشت، شمارش‌معکوس، حضور، تصادفی، شمارنده</p>
 <div class="grid">
 <section class="card"><h3>✅ لیست مطالعه</h3><p class="desc">ذخیره محلی</p>
@@ -183,16 +177,12 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0;bord
 <textarea id="ct" rows="2" placeholder="متن..."></textarea>
 <div class="chips" id="ts"><span class="chip">کاراکتر: <b>0</b></span></div></section>
 </div>
-
 <div class="sec" id="ah">🏆 دستاوردها</div>
 <section class="card"><div class="ach" id="ag"></div></section>
 </main>
 <footer><div class="wrap"><b>ابزارکده دانش‌آموزی</b> · تمرکز · استراحت · پیشرفت<br><span style="opacity:.7">داده فقط روی دستگاه تو</span></div></footer>
 <div class="ov" id="fov"><div style="color:var(--muted)" id="fgL"></div><div class="clock" id="fCk">25:00</div><div class="bar"><i id="fBr"></i></div><div style="color:var(--muted);margin:8px 0">تمرکز فعال</div><button class="btn g" id="fEnd">پایان</button></div>
 <div class="toast" id="to"></div><div class="confetti" id="cf"></div>
-<script>
-/* FULL_JS_PLACEHOLDER - will be replaced */
-alert('loading');
-</script>
+<script src="app.js"></script>
 </body>
 </html>
